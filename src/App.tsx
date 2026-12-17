@@ -18,16 +18,16 @@ const FadeInUp = ({ children, delay = 0, className = "" }: { children: React.Rea
 const Sparkle = ({ className, delay = 0 }: { className?: string, delay?: number }) => (
   <motion.div
     initial={{ opacity: 0, scale: 0 }}
-    animate={{ 
+    animate={{
       opacity: [0, 1, 0],
       scale: [0, 1, 0],
       rotate: [0, 90, 180]
     }}
-    transition={{ 
-      duration: 3, 
-      repeat: Infinity, 
+    transition={{
+      duration: 3,
+      repeat: Infinity,
       delay,
-      ease: "easeInOut" 
+      ease: "easeInOut"
     }}
     className={`absolute text-brand-muted/70 ${className}`}
   >
@@ -88,7 +88,7 @@ export default function App() {
   const { scrollYProgress } = useScroll();
   const heroY = useTransform(scrollYProgress, [0, 0.5], [0, 150]);
   const opacityHero = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
-  
+
   const musicUrl = "https://fwjdikkenbolqnyadgyq.supabase.co/storage/v1/object/sign/nv/YTDown.com_YouTube_Camilo-Evaluna-Montaner-Indigo-Official-_Media_DriCCFRQlj8_009_128k.mp3?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9jNTU1MzE4Ny1lNWQ2LTQyN2ItYjQzZi1kZjVlZWE4MzAwZGEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJudi9ZVERvd24uY29tX1lvdVR1YmVfQ2FtaWxvLUV2YWx1bmEtTW9udGFuZXItSW5kaWdvLU9mZmljaWFsLV9NZWRpYV9EcmlDQ0ZSUWxqOF8wMDlfMTI4ay5tcDMiLCJpYXQiOjE3NzU5NTQ4NDEsImV4cCI6MTgwNzQ5MDg0MX0.yUPybZvhvBsz8xIfOmlrvBTXhI9VeD7m4O1cc6CFo9E";
 
   const toggleMusic = () => {
@@ -98,24 +98,22 @@ export default function App() {
       if (audioRef.current && audioRef.current.currentTime === 0) {
         audioRef.current.currentTime = 23;
       }
-      audioRef.current?.play().catch(e => console.log("Audio play failed:", e));
+      audioRef.current?.play().catch(() => setIsPlaying(false));
     }
     setIsPlaying(!isPlaying);
   };
 
   return (
     <div className="max-w-md mx-auto min-h-screen bg-[linear-gradient(180deg,_var(--color-brand-bg)_0%,_#fff_34%,_var(--color-brand-lilac)_100%)] relative selection:bg-brand-muted selection:text-brand-dark overflow-x-hidden">
-      
-      {/* Hidden Audio Element */}
+
       <audio ref={audioRef} loop src={musicUrl} />
 
-      {/* 1. Hero Section */}
       <section className="relative h-screen flex flex-col items-center justify-center text-center px-8 overflow-hidden">
-        <motion.div 
+        <motion.div
           style={{ y: heroY, opacity: opacityHero }}
           className="absolute inset-0 z-0"
         >
-          <img 
+          <img
             src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&q=80&w=800"
             alt="Fine art baby shower"
             className="w-full h-full object-cover opacity-45 scale-110 saturate-125"
@@ -147,7 +145,7 @@ export default function App() {
             <span className="text-[10px] uppercase tracking-[0.5em] text-brand-rose font-bold block mb-4">Bienvenidos al mundo de</span>
             <h1 className="font-script text-8xl sm:text-9xl text-brand-deep leading-none py-6 drop-shadow-sm">Madison</h1>
           </motion.div>
-          
+
           <div className="flex items-center justify-center gap-4">
             <div className="h-px w-8 bg-brand-coral"></div>
             <h2 className="font-serif-display italic text-2xl text-brand-dark/80 tracking-wide">Baby Shower</h2>
@@ -156,14 +154,15 @@ export default function App() {
         </FadeInUp>
 
         <FadeInUp delay={0.8} className="absolute bottom-16 left-0 right-0 z-10 flex justify-center">
-          <button 
+          <button
             onClick={toggleMusic}
+            aria-pressed={isPlaying}
             className="group flex items-center gap-4 bg-white/75 backdrop-blur-lg border border-brand-muted/50 px-10 py-5 rounded-full shadow-xl shadow-brand-coral/15 text-brand-deep font-bold transition-all hover:bg-white/90 active:scale-95"
           >
             <div className="relative">
               <Music size={20} className={isPlaying ? "animate-pulse text-brand-deep" : ""} />
               {isPlaying && (
-                <motion.div 
+                <motion.div
                   layoutId="music-glow"
                   className="absolute inset-0 bg-brand-rose/30 blur-xl rounded-full"
                 />
@@ -174,7 +173,6 @@ export default function App() {
         </FadeInUp>
       </section>
 
-      {/* 2. Welcome Message */}
       <section className="py-40 px-12 relative bg-gradient-to-b from-white/60 via-brand-mint/25 to-brand-soft/30">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-32 bg-gradient-to-b from-brand-coral to-transparent"></div>
         <div className="absolute top-20 left-10 w-10 h-10 rounded-full bg-brand-sky/60 blur-sm"></div>
@@ -193,7 +191,6 @@ export default function App() {
         </FadeInUp>
       </section>
 
-      {/* 3. Editorial Collage: Esperándote con amor */}
       <section className="py-32 px-6 bg-[linear-gradient(180deg,_rgba(123,223,242,0.18),_rgba(255,220,232,0.22)_55%,_rgba(255,200,87,0.15))] relative overflow-hidden">
         <FadeInUp className="text-center mb-20">
           <h3 className="font-serif-display text-4xl text-brand-dark mb-4">Un día para celebrar a Madison</h3>
@@ -201,10 +198,9 @@ export default function App() {
         </FadeInUp>
 
         <div className="relative h-[700px] w-full max-w-sm mx-auto">
-          {/* Main Maternity Image */}
           <FadeInUp delay={0.2} className="absolute top-0 left-4 w-64 h-80 z-20">
             <div className="w-full h-full rounded-2xl overflow-hidden shadow-2xl shadow-brand-deep/20 border-4 border-white rotate-[-3deg]">
-              <img 
+              <img
                 src="https://fwjdikkenbolqnyadgyq.supabase.co/storage/v1/object/sign/nv/44471d7d-1c76-40ff-9f07-d50fe8f70f8d.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9jNTU1MzE4Ny1lNWQ2LTQyN2ItYjQzZi1kZjVlZWE4MzAwZGEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJudi80NDQ3MWQ3ZC0xYzc2LTQwZmYtOWYwNy1kNTBmZThmNzBmOGQuanBlZyIsImlhdCI6MTc3NTk2NDM3MywiZXhwIjoxODA3NTAwMzczfQ.pauaYnfO5sNzLruDuVoERssdsExk5qx9Ag0Ml8s-afw"
                 alt="Maternidad"
                 className="w-full h-full object-cover"
@@ -213,10 +209,9 @@ export default function App() {
             </div>
           </FadeInUp>
 
-          {/* Baby Details 1 */}
           <FadeInUp delay={0.4} className="absolute top-40 right-4 w-48 h-64 z-10">
             <div className="w-full h-full rounded-2xl overflow-hidden shadow-xl shadow-brand-coral/20 border-4 border-white rotate-[5deg]">
-              <img 
+              <img
                 src="https://fwjdikkenbolqnyadgyq.supabase.co/storage/v1/object/sign/nv/b981e4db-93bc-4688-944f-621b91310824.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9jNTU1MzE4Ny1lNWQ2LTQyN2ItYjQzZi1kZjVlZWE4MzAwZGEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJudi9iOTgxZTRkYi05M2JjLTQ2ODgtOTQ0Zi02MjFiOTEzMTA4MjQuanBlZyIsImlhdCI6MTc3NTk2NDM0MiwiZXhwIjoxODA3NTAwMzQyfQ.XhHLobhhikXsdnNoUEy3i73fEn9UVjFDb2Lu948R12c"
                 alt="Detalles bebé"
                 className="w-full h-full object-cover"
@@ -225,10 +220,9 @@ export default function App() {
             </div>
           </FadeInUp>
 
-          {/* Baby Details 2 */}
           <FadeInUp delay={0.6} className="absolute bottom-20 left-8 w-56 h-72 z-30">
             <div className="w-full h-full rounded-2xl overflow-hidden shadow-2xl shadow-brand-sky/25 border-4 border-white rotate-[-2deg]">
-              <img 
+              <img
                 src="https://fwjdikkenbolqnyadgyq.supabase.co/storage/v1/object/sign/nv/3d8d194f-054e-47ea-8cda-efbfca094796.jpeg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9jNTU1MzE4Ny1lNWQ2LTQyN2ItYjQzZi1kZjVlZWE4MzAwZGEiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJudi8zZDhkMTk0Zi0wNTRlLTQ3ZWEtOGNkYS1lZmJmY2EwOTQ3OTYuanBlZyIsImlhdCI6MTc3NTk2NDkxMywiZXhwIjoxODA3NTAwOTEzfQ.ea79sRjmb_MslL4bRy2uAY07AFrRRjfm2VP4oUhXPuc"
                 alt="Zapatitos"
                 className="w-full h-full object-cover"
@@ -237,7 +231,6 @@ export default function App() {
             </div>
           </FadeInUp>
 
-          {/* Decorative Textures */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none">
             <div className="absolute top-1/4 right-0 w-32 h-32 bg-brand-muted/30 rounded-full blur-3xl"></div>
             <div className="absolute bottom-1/4 left-0 w-40 h-40 bg-brand-sky/30 rounded-full blur-3xl"></div>
@@ -245,7 +238,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* 4. Countdown Section */}
       <section className="py-24 px-8 bg-brand-muted/20 relative">
         <div className="absolute inset-0 opacity-[0.05] pointer-events-none">
           <svg width="100%" height="100%">
@@ -262,9 +254,7 @@ export default function App() {
         </FadeInUp>
       </section>
 
-      {/* 5. Event Details */}
       <section className="py-32 px-8 space-y-40">
-        {/* Date */}
         <FadeInUp className="text-center">
           <div className="mb-12 inline-block relative">
             <div className="absolute inset-0 bg-brand-sky blur-3xl opacity-40 rounded-full scale-150"></div>
@@ -277,11 +267,10 @@ export default function App() {
           <CalendarButton />
         </FadeInUp>
 
-        {/* Location */}
         <FadeInUp className="relative px-2">
           <div className="bg-white p-1.5 rounded-[3rem] shadow-2xl shadow-brand-deep/15 overflow-hidden border border-brand-muted/50">
             <div className="aspect-[4/5] relative overflow-hidden rounded-[2.8rem]">
-              <img 
+              <img
                 src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=800"
                 alt="Rancho Fernández"
                 className="w-full h-full object-cover"
@@ -305,7 +294,7 @@ export default function App() {
             </div>
           </div>
           <div className="mt-12 flex justify-center">
-            <a 
+            <a
               href="https://maps.app.goo.gl/mt4jkaaG7d6GVuQV8"
               target="_blank"
               rel="noopener noreferrer"
@@ -318,7 +307,6 @@ export default function App() {
         </FadeInUp>
       </section>
 
-      {/* 6. Itinerary */}
       <section className="py-32 px-10 bg-brand-lilac/25 relative">
         <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_0%_0%,_var(--color-brand-muted)_0%,_transparent_50%)] opacity-30"></div>
         <div className="absolute bottom-8 right-0 w-44 h-44 bg-brand-mint/50 rounded-full blur-3xl"></div>
@@ -331,7 +319,7 @@ export default function App() {
           <h3 className="font-serif-display text-4xl text-brand-dark">Nuestro Itinerario</h3>
           <p className="text-[10px] uppercase tracking-[0.4em] text-brand-deep/60 mt-4 font-bold">Momentos mágicos</p>
         </FadeInUp>
-        
+
         <div className="space-y-20 relative z-10">
           <div className="absolute left-[23px] top-4 bottom-4 w-px bg-gradient-to-b from-brand-muted via-brand-rose to-brand-muted opacity-30"></div>
           {[
@@ -353,12 +341,11 @@ export default function App() {
         </div>
       </section>
 
-      {/* 7. RSVP */}
       <section className="py-48 px-10 text-center relative overflow-hidden bg-brand-cream">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--color-brand-soft)_0%,_transparent_80%)] opacity-55"></div>
         <div className="absolute top-20 left-4 w-24 h-24 bg-brand-sky/40 rounded-full blur-2xl"></div>
         <div className="absolute bottom-24 right-2 w-28 h-28 bg-brand-muted/40 rounded-full blur-2xl"></div>
-        
+
         <FadeInUp className="relative z-10 space-y-12">
           <div className="space-y-6">
             <h3 className="font-serif-display text-5xl text-brand-dark leading-tight">¿Nos acompañas?</h3>
@@ -367,9 +354,9 @@ export default function App() {
             </p>
             <p className="text-[10px] uppercase tracking-[0.3em] text-brand-rose font-bold">Confirma antes del 1 de Junio</p>
           </div>
-          
+
           <div className="flex flex-col items-center gap-6">
-            <a 
+            <a
               href="https://wa.me/50671757171?text=Hola%2C%20confirmo%20mi%20asistencia%20al%20Baby%20Shower%20de%20Madison%20%F0%9F%92%96%0Ami%20nombre%20es%3A%0AAsistiremos%3A%0AMensaje%20adicional%3A"
               target="_blank"
               rel="noopener noreferrer"
@@ -385,7 +372,6 @@ export default function App() {
         </FadeInUp>
       </section>
 
-      {/* 8. Footer */}
       <footer className="py-32 px-12 text-center relative bg-brand-bg">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-px bg-brand-muted/50"></div>
         <FadeInUp className="space-y-10">
